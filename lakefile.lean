@@ -2,10 +2,7 @@ import Lake
 open Lake DSL
 
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4" @ "zklib"
-
-require Zklib from git
-  "https://github.com/Verified-zkEVM/ZKLib" @ "main"
+  "https://github.com/leanprover-community/mathlib4" @ "v4.15.0-rc1"
 
 package «Gaussian»
 
