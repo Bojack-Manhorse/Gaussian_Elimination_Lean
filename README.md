@@ -16,12 +16,7 @@ Then to check the proof run the folllowing:
 lake env lean Gaussian/Matrix/SolveSystem.lean
 ```
 
-It should print it out axioms used in the proof, so:
-
-```
-
-```
-
+It should print it out axioms used in the proof.
 
 ## Set up
 
