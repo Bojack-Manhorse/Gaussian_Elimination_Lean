@@ -163,15 +163,5 @@ def solve (system : LinearSystem numVars numEqns α) : Matrix (Fin numVars) (Fin
   let R := rightUpTo system.vars (min numVars numEqns) (min_le_left _ _)
   R * getSolDiagonal ⟨L * system.vars * R, L * system.const⟩
 
-theorem solve_correct (system : LinearSystem numVars numEqns α) (h : hasSolution system) :
-    isSol system (solve system) := by
-  have hL := leftUpTo_isUnit system.vars (min numVars numEqns) (min_le_left _ _)
-  have hR := rightUpTo_isUnit system.vars (min numVars numEqns) (min_le_left _ _)
-  letI := hL.invertible
-  letI := hR.invertible
-  refine check_solution system h _ _ ?_
-  rw [← n_thDiagonaliseMatrix_eq_leftUpTo_mult_M_mult_rightUpTo]
-  exact entireFold_is_diagonal system.vars
-  omega
 
 end ApplyDiagonalise

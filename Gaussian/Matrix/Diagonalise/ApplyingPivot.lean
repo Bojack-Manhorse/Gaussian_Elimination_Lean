@@ -70,25 +70,40 @@ lemma diagonalOutsideInnerBlock_increased_by_pivot
   simp [pivotAtIndex]
   have eqngtind: ¬ numEqns ≤ index.1 := by omega
   simp [eqngtind]
-  split
-  . aesop
+  split_ifs with h1
+  . simp_all only [Nat.succ_eq_add_one, not_le]
+    rcases roworcol with hr | hc
     . have rowor: row.1 = index.1 ∨ row.1 < index.1 := by omega
       apply Or.elim rowor
       . intro roweqind
-        aesop
+        simp_all only [lt_add_iff_pos_right, zero_lt_one, lt_self_iff_false, or_false, le_refl]
         by_cases col_or : index ≤ col
-        . specialize h row col (by omega) (col_or) (by aesop)
-          exact h
-        . aesop
-      . aesop
+        . specialize h1 row col (by omega) (col_or) (by aesop)
+          exact h1
+        . simp_all only [not_le, le_refl]
+          apply Mdiag
+          · simp_all only [lt_self_iff_false, Fin.val_fin_lt, or_true]
+          · simp_all only [ne_eq, not_false_eq_true]
+      . intro a
+        simp_all only [or_true]
+        apply Mdiag
+        · simp_all only [Fin.val_fin_lt, true_or]
+        · simp_all only [ne_eq, not_false_eq_true]
     . have color: col.1 = index.1 ∨ col.1 < index.1 := by omega
       apply Or.elim color
       . intro coleqind
         by_cases row_or : index.1 ≤ row
-        . specialize h row col (row_or) (by omega) (by aesop)
-          exact h
-        . aesop
-      . aesop
+        . specialize h1 row col (row_or) (by omega) (by aesop)
+          exact h1
+        . simp_all only [lt_add_iff_pos_right, zero_lt_one, lt_self_iff_false, or_false, not_le]
+          apply Mdiag
+          · simp_all only [lt_self_iff_false, or_false]
+          · simp_all only [ne_eq, not_false_eq_true]
+      . intro a
+        simp_all only [or_true, Fin.val_fin_lt]
+        apply Mdiag
+        · simp_all only [Fin.val_fin_lt, or_true]
+        · simp_all only [ne_eq, not_false_eq_true]
   . set N := (makeNonZeroAtDiag M index).1 * M * (makeNonZeroAtDiag M index).2 with eq_N
     have : N ⟨index.1, by omega⟩ index ≠ 0 := by aesop (add simp zero_after_makeNonZeroAtDiag)
     rw [Matrix.mul_assoc]
@@ -192,25 +207,40 @@ lemma diagonalOutsideInnerBlock_increased_by_pivot'
   simp [pivotAtIndex]
   have eqngtind: ¬ numEqns ≤ index.1 := by omega
   simp [eqngtind]
-  split
-  . aesop
+  split_ifs with h
+  . simp_all only [Fin.coe_eq_castSucc, not_le]
+    rcases roworcol with hr | hc
     . have rowor: row.1 = index.1 ∨ row.1 < index.1 := by omega
       apply Or.elim rowor
       . intro roweqind
-        aesop
+        simp_all only [lt_add_iff_pos_right, zero_lt_one, lt_self_iff_false, or_false, le_refl]
         by_cases col_or : index ≤ col
         . specialize h row col (by omega) (col_or) (by aesop)
           exact h
-        . aesop
-      . aesop
+        . simp_all only [not_le, le_refl]
+          apply Mdiag
+          · simp_all only [Fin.coe_castSucc, lt_self_iff_false, Fin.val_fin_lt, or_true]
+          · simp_all only [ne_eq, not_false_eq_true]
+      . intro a
+        simp_all only [or_true]
+        apply Mdiag
+        · simp_all only [Fin.coe_castSucc, Fin.val_fin_lt, true_or]
+        · simp_all only [ne_eq, not_false_eq_true]
     . have color: col.1 = index.1 ∨ col.1 < index.1 := by omega
       apply Or.elim color
       . intro coleqind
         by_cases row_or : index.1 ≤ row
         . specialize h row col (row_or) (by omega) (by aesop)
           exact h
-        . aesop
-      . aesop
+        . simp_all only [lt_add_iff_pos_right, zero_lt_one, lt_self_iff_false, or_false, not_le]
+          apply Mdiag
+          · simp_all only [Fin.coe_castSucc, lt_self_iff_false, or_false]
+          · simp_all only [ne_eq, not_false_eq_true]
+      . intro a
+        simp_all only [or_true, Fin.val_fin_lt]
+        apply Mdiag
+        · simp_all only [Fin.coe_castSucc, Fin.val_fin_lt, or_true]
+        · simp_all only [ne_eq, not_false_eq_true]
   . set N := (makeNonZeroAtDiag M index).1 * M * (makeNonZeroAtDiag M index).2 with eq_N
     have : N ⟨index.1, by omega⟩ index ≠ 0 := by aesop (add simp zero_after_makeNonZeroAtDiag)
     rw [Matrix.mul_assoc]

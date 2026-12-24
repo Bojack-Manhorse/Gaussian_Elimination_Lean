@@ -592,8 +592,6 @@ lemma pivotAtIndexInverseTuple_verify₁
   apply Matrix.mul_eq_one_comm.mp <;>
   apply zeroOutColMatrixInverse_is_inverse
 
---example (A B : Matrix (Fin 2) (Fin 2) α) : A * B = 1 → B * A = 1 := by apply?
-
 lemma pivotAtIndexInverseTuple_verify₂
     (M : Matrix (Fin numEqns) (Fin numVars) α)
     (index : Fin numVars)

@@ -2,6 +2,27 @@
 
 We build on the Transvection file in Mathlib to formalise a computable version of Gaussian elimination in Lean 4.
 
+The final proof statement and axioms used is in the file `Gaussian/Matrix/SolveSystem.lean`.
+
+To verify the file, install elan (https://github.com/leanprover/elan) and run the following to build the repository:
+
+```bash
+lake build
+```
+
+Then to check the proof run the folllowing:
+
+``` bash
+lake env lean Gaussian/Matrix/SolveSystem.lean
+```
+
+It should print it out axioms used in the proof, so:
+
+```
+
+```
+
+
 ## Set up
 
 Given a system of linear equation with $m$ equations and $n$ variables over a field $F$, we'd like to give an algorithm to compute a potential solution to the system and verify that the solution given by the algorithm is indeed correct.

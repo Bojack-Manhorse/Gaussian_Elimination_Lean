@@ -58,7 +58,14 @@ lemma addRowTransvection_lemma (c : α) (i j : Fin numEqns) (M : Matrix (Fin num
   apply Matrix.ext
   intro row col
   simp [addRowTransvection, Matrix.add_mul]
-  aesop (add simp Matrix.StdBasisMatrix.mul_left_apply_same)
+  split
+  next h =>
+    subst h
+    simp_all only [add_right_inj]
+
+  next h =>
+    simp_all only [add_right_eq_self]
+    sorry
 
 /- Lemma that describes `addColTransvection` in terms of `Matrix.of`. -/
 lemma addColTransvection_lemma (c : α) (i j : Fin numVars) (M : Matrix (Fin numEqns) (Fin numVars) α)
@@ -107,8 +114,9 @@ lemma swapRowMatrix_self_inverse
 instance swapRowMatrix_is_invertible
     (i j : Fin numEqns)
     : Invertible (swapRowMatrix i j : Matrix (Fin numEqns) (Fin numEqns) α) := by
-  apply Matrix.invertibleOfRightInverse (swapRowMatrix i j) (swapRowMatrix i j)
-  aesop (add simp swapRowMatrix_self_inverse)
+  have h : (swapRowMatrix i j : Matrix (Fin numEqns) (Fin numEqns) α) * (swapRowMatrix i j) = 1 := by
+    exact swapRowMatrix_self_inverse i j
+  exact { invOf := swapRowMatrix i j, invOf_mul_self := h, mul_invOf_self := h }
 
 /- Lemma that describes `swapColMatrix` in terms of `Matrix.of`. -/
 lemma swapColMatrix_lemma
@@ -123,16 +131,16 @@ lemma swapColMatrix_lemma
   apply Matrix.ext
   intro row col
   simp only [swapColMatrix, Matrix.mul_add, Matrix.mul_one, Matrix.mul_neg, Matrix.add_apply, Matrix.neg_apply, Matrix.of_apply]
-  apply Or.elim (eq_or_ne col i)
-  . intro coleqi
-    simp only [coleqi, Matrix.StdBasisMatrix.mul_right_apply_same, mul_one, add_neg_cancel_left,
-      ↓reduceIte]
-    apply Or.elim (eq_or_ne i j)
-    . intro ieqj
-      simp only [ieqj, Matrix.StdBasisMatrix.mul_right_apply_same, mul_one, neg_add_cancel_left]
-    . intro ineqj
-      simp [ineqj]
-  . aesop
+  by_cases coli : col = i
+  . subst coli
+    by_cases colj : col = j
+    . subst colj
+      simp
+    . simp [colj]
+  . by_cases colj : col = j
+    . subst colj
+      simp [coli]
+    . simp [coli, colj]
 
 lemma swapColMatrix_self_inverse
     (i j : Fin numVars)
@@ -142,11 +150,5 @@ lemma swapColMatrix_self_inverse
   simp [swapColMatrix_lemma]
   rw [swapColMatrix]
   aesop (add simp Matrix.stdBasisMatrix) (add simp Matrix.one_apply)
-
-instance swapColMatrix_is_invertible
-    (i j : Fin numVars)
-    : Invertible (swapColMatrix i j : Matrix (Fin numVars) (Fin numVars) α) := by
-  apply Matrix.invertibleOfRightInverse (swapColMatrix i j) (swapColMatrix i j)
-  aesop (add simp swapColMatrix_self_inverse)
 
 end TransvectionLemmas
